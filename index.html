@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftShop | Premium E-commerce</title>
+    <link rel="stylesheet" href="css/global.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-wrapper">
+            <a href="/" class="logo">
+                Swift<strong>Shop</strong>
+            </a>
+
+            <div class="search-container">
+                <form id="search-form">
+                    <svg class="search-icon-svg" width="20" height="20">
+                        <use href="assets/icons/sprite.svg#search"></use>
+                    </svg>
+                    <input type="search" id="search-input" placeholder="Search products..." autocomplete="off">
+                </form>
+            </div>
+
+            <nav class="header-actions">
+                <a href="cart.html" class="cart-toggle">
+                    <div class="icon-badge-wrapper">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span id="cart-count" class="badge hidden">0</span>
+                    </div>
+                    <span class="cart-label">Cart</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="catalog-layout">
+            <aside class="sidebar">
+                <section class="filter-group">
+                    <h3>Categories</h3>
+                    <div id="category-list" class="filter-list">
+                        <button class="filter-btn active" data-category="all">All Products</button>
+                        <!-- Categories will be injected here -->
+                    </div>
+                </section>
+
+                <section class="filter-group">
+                    <h3>Sort By</h3>
+                    <select id="sort-select" class="sort-select">
+                        <option value="featured">Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="title-asc">Name: A-Z</option>
+                    </select>
+                </section>
+            </aside>
+
+            <div class="main-content">
+                <header class="catalog-header">
+                    <h1 id="page-title">Explore Our Collection</h1>
+                </header>
+
+                <div id="product-grid" class="product-grid">
+                    <!-- Skeletons will be injected here -->
+                </div>
+
+                <div id="load-more-container" class="load-more-wrapper">
+                    <button id="load-more-btn" class="btn-secondary hidden">Load More Products</button>
+                </div>
+
+                <div id="empty-state" class="empty-state hidden"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+    <div id="modal-container" class="modal-wrapper hidden"></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SwiftShop India</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-wrapper">
+            <a href="index.html" class="logo">Swift<strong>Shop</strong></a>
+        </div>
+    </header>
+
+    <main class="container checkout-container">
+        <div id="checkout-form-container">
+            <header class="checkout-header">
+                <h1>Delivery Details</h1>
+                <p>Please provide your shipping information below.</p>
+            </header>
+
+            <form id="pay-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="e.g. John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="e.g. john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" placeholder="e.g. +91 98765 43210" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Address</label>
+                    <textarea name="address" placeholder="e.g. 123 Green Street, Bangalore, KA" required></textarea>
+                </div>
+
+                <div class="payment-overview">
+                    <p><strong>Payment Method:</strong> Cash on Delivery (COD)</p>
+                    <p class="helper-text">Pay securely at your doorstep.</p>
+                </div>
+
+                <button type="submit" id="checkout-btn" class="btn-primary checkout-btn">Confirm Order</button>
+            </form>
+        </div>
+
+        <div id="success-message" class="hidden success-card">
+            <div class="success-icon">✓</div>
+            <h1>Order Successful!</h1>
+            <p style="margin: 1rem 0;">Your order has been placed successfully and will be delivered within 3-5 working
+                days.</p>
+            <a href="index.html" class="btn-primary"
+                style="display:inline-block; text-decoration:none; padding: 0.8rem 2rem;">Continue Shopping</a>
+        </div>
+    </main>
+
+    <script type="module">
+        import { getCart, getCartTotal, clearCart } from './js/cart.js';
+        import { submitOrder } from './js/api.js';
+
+        const payForm = document.getElementById('pay-form');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const formContainer = document.getElementById('checkout-form-container');
+        const successMessage = document.getElementById('success-message');
+
+        payForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const cartItems = getCart();
+            if (cartItems.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            const total = getCartTotal();
+            const formData = new FormData(payForm);
+
+            checkoutBtn.disabled = true;
+            checkoutBtn.textContent = "Processing...";
+
+            const orderData = {
+                customer_name: formData.get('name'),
+                customer_email: formData.get('email'),
+                customer_phone: formData.get('phone'),
+                customer_address: formData.get('address'),
+                items: cartItems.map(item => ({
+                    product_id: item.id,
+                    product_title: item.title,
+                    quantity: item.quantity,
+                    price: item.price
+                })),
+                total_amount: total
+            };
+
+            try {
+                const response = await submitOrder(orderData);
+                console.log("Order processed:", response);
+
+                // Success UI
+                formContainer.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+
+                // Clear state
+                clearCart();
+            } catch (error) {
+                console.error("Checkout failed:", error);
+                alert("Something went wrong with your order. Please try again.");
+                checkoutBtn.disabled = false;
+                checkoutBtn.textContent = "Confirm Order";
+            }
+        });
+    </script>
+</body>
+
+</html>
